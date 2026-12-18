@@ -76,6 +76,11 @@ public class UsuarioService {
         usuario.setRol(datos.getRol());
         usuario.setTipoCliente(datos.getTipoCliente());
         usuario.setCuentaCorriente(datos.getCuentaCorriente());
+        usuario.setApellidos(datos.getApellidos());
+        usuario.setFechaNacimiento(datos.getFechaNacimiento());
+        usuario.setRegion(datos.getRegion());
+        usuario.setComuna(datos.getComuna());
+        usuario.setDireccion(datos.getDireccion());
     }
 
     private boolean estaVacia(String texto) {

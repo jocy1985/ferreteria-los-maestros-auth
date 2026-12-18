@@ -1,5 +1,7 @@
 package cl.duoc.ferreteria.auth.model;
 
+import java.time.LocalDate;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -48,4 +50,18 @@ public class Usuario {
 
     @Column(nullable = false)
     private Boolean cuentaCorriente;
+
+    // EFT (Anexo 1, mantenedor de usuarios): datos personales y de despacho.
+    // Columnas opcionales en la base: los usuarios creados antes (registro, DatosIniciales) no los tienen.
+    // El CRUD del administrador los exige en UsuarioRequest
+    private String apellidos;
+
+    private LocalDate fechaNacimiento;
+
+    private String region;
+
+    private String comuna;
+
+    @Column(length = 300)
+    private String direccion;
 }

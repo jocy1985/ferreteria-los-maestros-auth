@@ -42,7 +42,9 @@ class RutApiTests {
     private static final String USUARIO_RUT_MALO = """
             {"nombre":"Prueba Rut","rut":"12.345.678-9","correo":"rut.malo@correo.cl",
              "telefono":"9 1234 5678","clave":"clave123","tipoCliente":"Particular",
-             "rol":"CLIENTE","cuentaCorriente":false}""";
+             "rol":"CLIENTE","cuentaCorriente":false,"apellidos":"Prueba",
+             "region":"Región Metropolitana de Santiago","comuna":"San Miguel",
+             "direccion":"Gran Avenida 1234"}""";
 
     @Test
     void registroConDigitoIncorrectoDa400() throws Exception {

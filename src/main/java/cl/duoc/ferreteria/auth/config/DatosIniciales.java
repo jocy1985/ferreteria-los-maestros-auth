@@ -39,7 +39,7 @@ public class DatosIniciales {
       boolean cuentaCorriente) {
     if (repo.findByCorreoIgnoreCase(correo).isEmpty()) {
       repo.save(new Usuario(null, nombre, rut, correo, telefono, encoder.encode(clave),
-        rol, tipoCliente, cuentaCorriente));
+        rol, tipoCliente, cuentaCorriente, null, null, null, null, null));
     }
   }
 }

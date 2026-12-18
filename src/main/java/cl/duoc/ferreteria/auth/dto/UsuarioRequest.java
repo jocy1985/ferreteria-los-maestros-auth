@@ -1,9 +1,13 @@
 package cl.duoc.ferreteria.auth.dto;
 
+import java.time.LocalDate;
+
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -14,8 +18,14 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class UsuarioRequest {
 
+    // Largos máximos del Anexo 1 (nombre 50, apellidos 100, correo 100, dirección 300)
     @NotBlank
+    @Size(max = 50)
     private String nombre;
+
+    @NotBlank
+    @Size(max = 100)
+    private String apellidos;
 
     // Formato chileno, igual que el frontend: 12.345.678-5 o 12345678-5 (el dígito verificador lo revisa RutValidador en el servicio)
     @NotBlank
@@ -24,6 +34,7 @@ public class UsuarioRequest {
 
     @NotBlank
     @Email
+    @Size(max = 100)
     private String correo;
 
     // Celular chileno: 9 1234 5678, 912345678 o +56 9 1234 5678
@@ -42,4 +53,19 @@ public class UsuarioRequest {
 
     @NotNull
     private Boolean cuentaCorriente;
+
+    // Opcional; si viene, debe ser una fecha pasada (formato JSON "2000-05-31")
+    @Past
+    private LocalDate fechaNacimiento;
+
+    // Región y comuna salen de las listas de src/data/zonas.js del frontend
+    @NotBlank
+    private String region;
+
+    @NotBlank
+    private String comuna;
+
+    @NotBlank
+    @Size(max = 300)
+    private String direccion;
 }
